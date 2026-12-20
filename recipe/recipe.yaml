@@ -14,7 +14,13 @@ source:
 build:
   number: 0
   noarch: python
-  script: ${{ PYTHON }} -m pip install . -vv
+  script:
+    # The 3.3.0 sdist was built from a tree containing a virtualenv, and
+    # packages.find picks it up as a namespace package; drop it so it is
+    # not installed as site-packages/venv313. Remove once upstream limits
+    # package discovery to irods*.
+    - rm -rf venv313
+    - ${{ PYTHON }} -m pip install . -vv
 
 requirements:
   host:
