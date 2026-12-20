@@ -1,0 +1,55 @@
+schema_version: 1
+
+context:
+  version: "3.3.0"
+
+package:
+  name: python-irodsclient
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/python-irodsclient/python_irodsclient-${{ version }}.tar.gz
+  sha256: dfab1ad8cc01bedef1b4e29e26a6f02b00ab4c64d520295e9ab35c4de26e2d32
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools
+  run:
+    - defusedxml
+    - jsonpatch
+    - jsonpointer
+    - prettytable >=0.7.2
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - irods
+        - irods.manager
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  summary: A python API for iRODS
+  description: |
+    iRODS is an open-source distributed data management system. This is a
+    client API implemented in python.
+  homepage: https://github.com/irods/python-irodsclient
+  repository: https://github.com/irods/python-irodsclient
+  documentation: https://github.com/irods/python-irodsclient
+
+extra:
+  recipe-maintainers:
+    - chrisburr
+    - stolpeo
